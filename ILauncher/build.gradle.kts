@@ -42,7 +42,16 @@ android {
         localProperty = Properties()
         file("${rootDir}/local.properties").inputStream().use { localProperty.load(it) }
     }
-    val pwd = System.getenv("FCL_KEYSTORE_PASSWORD") ?: localProperty?.getProperty("pwd")
+    // Release signing: env vars (CI) or local.properties (key.store, key.alias, pwd, key.pwd).
+    // Without a keystore + password the builds fall back to the bundled debug key.
+    val localProps = localProperty
+    fun signingValue(env: String, key: String): String? =
+        (System.getenv(env) ?: localProps?.getProperty(key))?.takeIf { it.isNotEmpty() }
+    val releaseKeystore = signingValue("ILAUNCHER_KEYSTORE", "key.store")
+    val releaseStorePassword = signingValue("ILAUNCHER_KEYSTORE_PASSWORD", "pwd")
+    val releaseKeyPassword = signingValue("ILAUNCHER_KEY_PASSWORD", "key.pwd") ?: releaseStorePassword
+    val releaseKeyAlias = signingValue("ILAUNCHER_KEY_ALIAS", "key.alias") ?: "mykey"
+    val hasReleaseKey = releaseKeystore != null && releaseStorePassword != null
     val curseApiKey = System.getenv("CURSE_API_KEY") ?: localProperty?.getProperty("curse.api.key")
     val oauthApiKey = System.getenv("OAUTH_API_KEY") ?: localProperty?.getProperty("oauth.api.key")
     // 命令行 -Darch 优先；local.properties 仅在命令行未指定时生效
@@ -55,10 +64,12 @@ android {
 
     signingConfigs {
         create("FCLKey") {
-            storeFile = file("../key-store.jks")
-            storePassword = pwd
-            keyAlias = "FCL-Key"
-            keyPassword = pwd
+            if (hasReleaseKey) {
+                storeFile = file(releaseKeystore!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
         create("FCLDebugKey") {
             storeFile = file("../debug-key.jks")
@@ -93,11 +104,11 @@ android {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("FCLKey")
+            signingConfig = signingConfigs.getByName(if (hasReleaseKey) "FCLKey" else "FCLDebugKey")
         }
         getByName("debug") {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("FCLKey")
+            signingConfig = signingConfigs.getByName(if (hasReleaseKey) "FCLKey" else "FCLDebugKey")
         }
         create("fordebug") {
             initWith(getByName("debug"))
