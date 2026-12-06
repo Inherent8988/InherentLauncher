@@ -16,8 +16,8 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "Fold Craft Launcher"
-include(":FCL")
+rootProject.name = "InherentLauncher"
+include(":ILauncher")
 include(":Terracotta")
 include(":ZipFileSystem")
 include(":LWJGL")

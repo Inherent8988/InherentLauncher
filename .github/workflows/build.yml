@@ -8,7 +8,6 @@ on:
     paths-ignore:
       - ".github/workflows/**"
       - "**.md"
-      - "version_map.json"
   workflow_dispatch:
   workflow_call:
 
@@ -54,5 +53,5 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: app-${{matrix.arch}}
-          path: FCL/build/outputs/apk/*/*
+          path: ILauncher/build/outputs/apk/*/*
         #  retention-days: 1
