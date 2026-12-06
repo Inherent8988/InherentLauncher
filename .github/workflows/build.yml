@@ -49,14 +49,7 @@ jobs:
             echo "ILAUNCHER_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           fi
 
-      - name: Build release apk
-        if: ${{ env.ILAUNCHER_KEYSTORE != '' && github.event_name != 'pull_request' }}
-        run: |
-          chmod +x gradlew
-          ./gradlew assemblerelease -Darch=${{ matrix.arch }} --no-daemon
-
       - name: Build debug apk
-        if: ${{ env.ILAUNCHER_KEYSTORE == '' || github.event_name == 'pull_request' }}
         run: |
           chmod +x gradlew
           ./gradlew assemblefordebug -Darch=${{ matrix.arch }} --no-daemon

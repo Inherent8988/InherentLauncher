@@ -1699,4 +1699,8 @@
     <string name="quark_promo_message">This is your %1$dth game launch!\n\nIf FCL has been helpful to you, feel free to take a moment to open Quark Drive, sign up or log in and tap the Save to Drive button (no download needed). It would mean a lot to us. Thank you so much!</string>
     <string name="quark_promo_open">Open Quark Drive</string>
     <string name="quark_promo_start">Start Game</string>
+    <string name="intro_next" translatable="false">Next</string>
+    <string name="intro_page_1" translatable="false">Hey, thank you for downloading our launcher!</string>
+    <string name="intro_page_2" translatable="false">This launcher is based on Fold Craft Launcher (FCL)\nOriginal FCL:\nhttps://github.com/FCL-Team/FoldCraftLauncher/releases</string>
+    <string name="intro_page_3" translatable="false">This product is not affiliated with Mojang or Microsoft!</string>
 </resources>

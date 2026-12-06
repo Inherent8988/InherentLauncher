@@ -25,6 +25,7 @@ import com.mio.util.getSystemDnsServerAddresses
 import com.tungsten.fcl.R
 import com.tungsten.fcl.databinding.ActivitySplashBinding
 import com.tungsten.fcl.fragment.EulaFragment
+import com.tungsten.fcl.fragment.IntroFragment
 import com.tungsten.fcl.fragment.RuntimeFragment
 import com.tungsten.fcl.setting.ConfigHolder
 import com.tungsten.fcl.setting.Controllers
@@ -69,7 +70,18 @@ class SplashActivity : FCLActivity() {
         ImageUtil.loadInto(
             binding.background, ThemeEngine.getInstance().getTheme().getBackground(this)
         )
-        // 启动流程第一步：确认用户协议与隐私政策。同意前不申请权限、不联网
+        // InherentLauncher welcome screens come first, then the normal startup flow
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment, IntroFragment::class.java, null)
+            .commitAllowingStateLoss()
+    }
+
+    /** Called by IntroFragment after the last "Next" */
+    fun onIntroFinished() {
+        supportFragmentManager.findFragmentById(R.id.fragment)?.let {
+            supportFragmentManager.beginTransaction().remove(it).commitAllowingStateLoss()
+        }
+        // 启动流程：确认用户协议与隐私政策。同意前不申请权限、不联网
         if (LegalAgreement.isAccepted(this)) {
             showStorageNotice()
         } else {

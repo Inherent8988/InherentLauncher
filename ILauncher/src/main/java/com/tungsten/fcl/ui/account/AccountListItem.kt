@@ -9,6 +9,7 @@ import com.tungsten.fcl.R
 import com.tungsten.fcl.activity.MainActivity
 import com.tungsten.fcl.game.TexturesLoader
 import com.tungsten.fcl.setting.Accounts
+import com.tungsten.fcl.ui.UIManager
 import com.tungsten.fclcore.auth.Account
 import com.tungsten.fclcore.auth.AuthInfo
 import com.tungsten.fclcore.auth.AuthenticationException
@@ -195,6 +196,7 @@ class AccountListItem(
         image.bind(TexturesLoader.avatarBinding(account, ConvertUtils.dip2px(context, 30f)))
         texture.bind(TexturesLoader.textureBinding(account))
         MainActivity.getInstance().refreshAvatar(account)
+        UIManager.instance.mainUI.refreshSkin(account)
     }
 
     fun remove() {
